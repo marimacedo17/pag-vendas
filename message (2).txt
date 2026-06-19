@@ -1,0 +1,678 @@
+<!--
+  CASOCA — Landing page para CMS do Magento 2 (também compatível com M1).
+  Cole este bloco inteiro em: Content > Pages > [sua página] > aba "Content" (modo HTML, com Editor desativado).
+  As imagens estão referenciadas via {{media url="wysiwyg/casoca/..."}} — faça upload dos arquivos
+  para pub/media/wysiwyg/casoca/ ou ajuste os caminhos.
+-->
+
+<style>
+  /* ===== Base ===== */
+  .casoca *, .casoca *::before, .casoca *::after { box-sizing: border-box; }
+  .casoca {
+    font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+    color: #1d1d1f;
+    background: #F7F8FA;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+  .casoca .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  .casoca img { max-width: 100%; display: block; }
+  .casoca a { color: inherit; text-decoration: none; }
+  .casoca p, .casoca li, .casoca span { font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif !important; }
+  .casoca h1, .casoca h2, .casoca h3, .casoca p { margin: 0; }
+
+  /* ===== Buttons ===== */
+  .casoca .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #1d1d1f; color: #fff;
+    padding: 14px 26px; border-radius: 8px;
+    font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+    font-weight: 800; font-size: 14px;
+    border: 0; cursor: pointer;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    transition: background .2s, transform .2s, box-shadow .2s;
+  }
+  .casoca .btn:hover { background: #333; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,.15) !important; outline: none !important; border: none !important; }
+  .casoca .btn:focus, .casoca .btn:focus-visible, .casoca .btn:active { outline: none !important; border: none !important; box-shadow: none !important; -webkit-box-shadow: none !important; }
+  .casoca .btn-light:hover { outline: none !important; border: none !important; }
+  .casoca .btn-light:focus, .casoca .btn-light:focus-visible, .casoca .btn-light:active { outline: none !important; border: none !important; }
+  .casoca .btn-light { background: #fff; color: #1d1d1f !important; }
+  .casoca .btn-light:hover { background: #f0f0f0; color: #1d1d1f !important; }
+
+  /* ===== Reveal ===== */
+  .casoca .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .casoca .reveal.in { opacity: 1; transform: none; }
+
+  /* ===== Ocultar header nativo do Magento ===== */
+  header.csc-header, .page-header, .nav-sections, .nav-toggle,
+  .breadcrumbs, .page-header .header, .header.content,
+  .navigation, .page-wrapper > .page-header,
+  #csc-subnav, .csc-subnav, .csc-topbar { display: none !important; }
+</style>
+
+<style>
+  /* Elementos fora do escopo .casoca */
+  .csc-topbar, #csc-subnav, .csc-subnav { display: none !important; }
+  img.csc-logo-full { display: none !important; }
+
+  /* Remover outline azul do tema em todos os botões/links da landing */
+  .casoca a:focus, .casoca a:active, .casoca a:hover,
+  .casoca button:focus, .casoca button:active, .casoca button:hover {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+  }
+  .casoca .btn::before, .casoca .btn::after {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ===== Header landing ===== */
+  .casoca .hd {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247,248,250,.92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0,0,0,.06);
+  }
+  .casoca .hd-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .casoca .hd-logo { font-weight: 900; font-size: 20px; letter-spacing: -.02em; color: #1d1d1f; }
+  .casoca .hd-logo img { max-width: none !important; }
+  .casoca .hd .wrap { padding: 0 8px; }
+  .casoca .hd .btn { margin: 6px 0; }
+
+  @media(max-width: 480px) {
+    .casoca .hd-row { padding: 8px 12px !important; gap: 8px; }
+    .casoca .hd-logo { flex: 0 0 auto; }
+    .casoca .hd-logo img { height: 20px !important; width: auto !important; max-width: 100% !important; }
+    .casoca .hd .btn { font-size: 9px !important; padding: 7px 10px !important; white-space: nowrap; flex-shrink: 0; border-radius: 6px !important; }
+    .casoca .hd-btn-full { display: none !important; }
+    .casoca .hd-btn-short { display: inline !important; }
+  }
+
+  /* ===== Hero ===== */
+  .casoca .hero {
+    position: relative; overflow: hidden;
+    padding: 72px 0 88px;
+    background: linear-gradient(160deg, #F7F8FA 0%, #eef0f4 100%);
+  }
+  .casoca .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  }
+  .casoca .hero-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media(min-width: 960px) { .casoca .hero-row { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .casoca h1 {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    color: #1d1d1f;
+  }
+  .casoca .hero p {
+    margin-top: 24px;
+    font-size: 16px;
+    font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+    color: #6e6e73;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+  .casoca .hero .btn { margin-top: 36px; }
+
+  /* ===== Laptop mockup REAL ===== */
+  .casoca .nb {
+    width: 100%; max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  @keyframes cas-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .casoca .nb-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .casoca .nb-photo {
+    width: 100%; height: auto; display: block;
+    position: relative; z-index: 2;
+  }
+  .casoca .nb-screen {
+    position: absolute;
+    top: 8%; left: 13%;
+    width: 74%; height: 74%;
+    overflow: hidden;
+    z-index: 3;
+    border-radius: 4px;
+  }
+  .casoca .nb-screen-inner {
+    width: 100%;
+    display: flex; flex-direction: column;
+    height: 100%;
+    background: #f5f5f7;
+  }
+  .casoca .nb-topbar {
+    background: #fff; border-bottom: 1px solid #e8e8e8;
+    padding: 6px 8px; display: flex; gap: 5px; align-items: center; flex-shrink: 0;
+  }
+  .casoca .nb-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .casoca .nb-urlbar { flex:1; height:14px; background:#f0f0f0; border-radius:3px; margin-left:6px; }
+  .casoca .nb-cats {
+    display: flex; gap: 5px; padding: 6px 8px;
+    background: #fff; border-bottom: 1px solid #f0f0f0; flex-shrink: 0;
+  }
+  .casoca .nb-pill { padding: 2px 8px; border-radius: 20px; font-size: 7px; font-weight: 700; font-family: 'Trebuchet MS','Lucida Grande',sans-serif; }
+  .casoca .nb-pill.active { background: #1d1d1f; color: #fff; }
+  .casoca .nb-pill.inactive { background: #f0f0f0; color: #999; }
+  .casoca .nb-scroll { flex: 1; overflow: hidden; position: relative; }
+  .casoca .nb-screen-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    animation: cas-scroll-grid 14s ease-in-out infinite;
+  }
+  @keyframes cas-scroll-grid {
+    0%   { transform: translateY(0); }
+    45%  { transform: translateY(-70%); }
+    55%  { transform: translateY(-70%); }
+    100% { transform: translateY(0); }
+  }
+  .casoca .nb-topbar { display: none; }
+  .casoca .nb-cats { display: none; }
+  .casoca .nb-shadow { display: none; }
+
+  /* ===== Section 2 — Autoridade ===== */
+  .casoca .sec { padding: 80px 0; }
+  .casoca h2 {
+    font-size: clamp(26px, 3.5vw, 44px);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -.02em; max-width: 780px;
+    color: #1d1d1f;
+  }
+  .casoca .sec-autoridade h2 { max-width: 100%; white-space: nowrap; }
+  .casoca .stats { margin-top: 48px; display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+  @media(min-width: 720px) { .casoca .stats { grid-template-columns: repeat(3,1fr); } }
+  .casoca .stat-num {
+    font-size: clamp(28px, 4vw, 48px); font-weight: 900;
+    letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+    color: #1d1d1f;
+  }
+  .casoca .stat-lb { margin-top: 6px; font-size: 13px; color: #6e6e73; }
+  .casoca .auth-note { margin-top: 48px; color: #6e6e73; font-size: 15px; font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif !important; }
+
+  /* Marquee */
+  .casoca .marquee-wrap {
+    margin-top: 32px; overflow: hidden; position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .casoca .marquee { display: flex; gap: 52px; width: max-content; animation: cas-marq 45s linear infinite; align-items: center; }
+  .casoca .marquee img {
+    height: 25px; width: auto; object-fit: contain;
+    opacity: 0.45; filter: grayscale(100%);
+    transition: opacity 0.3s, filter 0.3s; flex-shrink: 0;
+  }
+  .casoca .marquee img:hover { opacity: 0.7; filter: grayscale(40%); }
+  @keyframes cas-marq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ===== Section 3 — Contexto ===== */
+  .casoca .ctx { background: #eef0f4; padding: 80px 0; text-align: center; }
+  .casoca .ctx .wrap { max-width: 1000px; }
+  .casoca .ctx h2 { margin-left: auto; margin-right: auto; max-width: 760px; }
+  .casoca .ctx p { margin-top: 28px; font-size: 16px; font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif; color: #6e6e73; line-height: 1.75; max-width: 100%; }
+
+  /* ===== Section 4 — Showroom ===== */
+  .casoca .show-row { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
+  @media(min-width: 960px) { .casoca .show-row { grid-template-columns: 1fr 1fr; gap: 56px; } }
+  .casoca .show-mock {
+    position: sticky; top: 96px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    border: none;
+  }
+  .casoca .show-mock img { width: 100%; height: auto; }
+  .casoca .feats { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+  .casoca .feat {
+    background: #fff; border-radius: 12px; padding: 22px;
+    border: 1px solid rgba(0,0,0,.05);
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .casoca .feat:hover { transform: translateY(-4px); box-shadow: 0 16px 28px rgba(0,0,0,.06); border-color: rgba(0,0,0,.1); }
+  .casoca .feat-ic {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #1d1d1f; color: #fff;
+    display: grid; place-items: center; transition: transform .3s;
+  }
+  .casoca .feat:hover .feat-ic { transform: scale(1.08) rotate(3deg); }
+  .casoca .feat-ic svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .casoca .feat-ic svg * { fill: none !important; stroke: #fff !important; }
+  .casoca .feat-lb { margin-top: 16px; font-weight: 900; font-size: 15px; color: #1d1d1f; }
+  .casoca .feat-cp { margin-top: 6px; font-size: 13.5px; font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif !important; color: #6e6e73; line-height: 1.55; }
+  .casoca .show-cta { margin-top: 48px; }
+
+  /* ===== Section 5 — Números dark ===== */
+  .casoca .dark { background: #1d1d1f; color: #fff; padding: 80px 0; }
+  .casoca .dark h2 { max-width: 760px; color: #fff; }
+  .casoca .stats5 { margin-top: 56px; display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; }
+  @media(min-width: 960px) { .casoca .stats5 { grid-template-columns: repeat(5,1fr); } }
+  .casoca .dark .stat-num { color: #fff; }
+  .casoca .dark .stat-lb { color: rgba(255,255,255,.5); }
+  .casoca .dark > .wrap > p { margin-top: 56px; max-width: 640px; font-size: 16px; font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif; color: rgba(255,255,255,.65); line-height: 1.75; }
+
+  /* ===== Section 6 — Aproxima ===== */
+  .casoca .aprox { padding: 96px 0; text-align: center; background: #F7F8FA; }
+  .casoca .aprox .wrap { max-width: 960px; }
+  .casoca .aprox h2 { margin-left: auto; margin-right: auto; max-width: 760px; }
+  .casoca .aprox p { margin-top: 28px; font-size: 16px; font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif; color: #6e6e73; line-height: 1.75; max-width: 100%; }
+
+  /* ===== Section 7 — FAQ ===== */
+  .casoca .faq .wrap { max-width: 760px; }
+  .casoca .faq-list { margin-top: 40px; }
+  .casoca details { border-bottom: 1px solid rgba(0,0,0,.1); }
+  .casoca summary {
+    list-style: none; cursor: pointer;
+    padding: 20px 36px 20px 0;
+    font-weight: 900; font-size: 17px;
+    position: relative; color: #1d1d1f;
+    font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif;
+  }
+  .casoca summary::-webkit-details-marker { display: none; }
+  .casoca summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; transition: transform .25s; color: #999; }
+  .casoca details[open] summary::after { content: "−"; }
+  .casoca details .ans { padding: 0 0 20px; color: #6e6e73; font-size: 16px; font-family: 'Trebuchet MS', 'Lucida Grande', sans-serif; line-height: 1.65; }
+
+  /* ===== Section 8 — CTA dark ===== */
+  .casoca .cta2 { background: #1d1d1f; color: #fff; padding: 80px 0; text-align: center; }
+  .casoca .cta2 .wrap { max-width: 760px; }
+  .casoca .cta2 h2 { color: #fff; }
+  .casoca .cta2 .btn { margin-top: 40px; }
+
+  /* ===== Section 9 — Depoimentos (3 colunas, cards mais baixos) ===== */
+  .casoca .sec-test .wrap { max-width: 1200px !important; padding: 0 24px !important; }
+  .casoca .tst-grid {
+    margin-top: 48px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+  .casoca .tst {
+    background: #fff !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    border: 1px solid rgba(0,0,0,.07) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: unset !important;
+    transition: transform 0.3s, box-shadow 0.3s !important;
+  }
+  .casoca .tst:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 16px 32px rgba(0,0,0,.06) !important;
+  }
+  .casoca .tst blockquote {
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #1d1d1f !important;
+    line-height: 1.6 !important;
+    font-style: normal !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: unset !important;
+  }
+  .casoca .tst figcaption {
+    margin-top: 20px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid rgba(0,0,0,.07) !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+    min-width: unset !important;
+  }
+  .casoca .tst-name { font-weight: 900 !important; font-size: 13px !important; color: #1d1d1f !important; }
+  .casoca .tst-role { font-size: 12px !important; color: #6e6e73 !important; margin-top: 3px !important; }
+
+  /* ===== MOBILE ===== */
+  @media(max-width: 959px) {
+    .casoca .hero { padding: 48px 0 56px; }
+    .casoca .hero-row { grid-template-columns: 1fr; gap: 36px; }
+    .casoca .hero-row > div:first-child { order: 1; }
+    .casoca .hero-row > div:last-child { order: 2; }
+    .casoca h1 { font-size: clamp(26px, 7vw, 38px); }
+    .casoca .hero p { font-size: 15px; }
+    .casoca .nb { max-width: 100%; }
+    .casoca .hd .btn { font-size: 12px; padding: 10px 16px; }
+    .casoca .sec { padding: 56px 0; }
+    .casoca h2 { font-size: clamp(22px, 6vw, 36px); }
+    .casoca .stats { grid-template-columns: 1fr; gap: 20px; }
+    .casoca .sec-autoridade h2 { white-space: normal; }
+    .casoca .show-row { grid-template-columns: 1fr; gap: 32px; }
+    .casoca .show-mock { order: 2; position: static; }
+    .casoca .feats { order: 1; grid-template-columns: 1fr; }
+    .casoca .stats5 { grid-template-columns: 1fr; gap: 20px; }
+    .casoca .tst-grid { grid-template-columns: 1fr !important; }
+    .casoca form { grid-template-columns: 1fr; }
+    .casoca .ctx { padding: 56px 0; }
+    .casoca .ctx p { font-size: 15px; }
+    .casoca .aprox { padding: 56px 0; }
+    .casoca .aprox p { font-size: 15px; }
+    .casoca summary { font-size: 15px; }
+    .casoca .cta2 { padding: 56px 0; }
+    .casoca .cta2 h2 { font-size: clamp(22px, 6vw, 36px); }
+  }
+
+</style>
+
+<div class="casoca">
+
+  <!-- Header -->
+  <header class="hd">
+    <div class="hd-row" style="padding:8px 32px 10px;max-width:none;margin:0">
+      <a href="https://casoca.com.br/" class="hd-logo"><img src="https://casoca.com.br/media/logo/stores/1/logo_casoca_principal_transparent_1.png" alt="Casoca" style="height:24px;width:auto;display:block;max-width:none"></a>
+      <a href="#hs-form" class="btn js-scroll">Quero minha loja no Casoca</a>
+    </div>
+  </header>
+
+  <!-- 1) Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-row">
+
+      <div class="reveal">
+        <h1>Seus produtos na frente do arquiteto, no momento em que ele está montando o projeto.</h1>
+        <p>No Casoca milhares de arquitetos buscam produtos para especificar. Sua loja entra com o catálogo completo e atualizado, acessível para os arquitetos que já compram com você e visível para os que ainda vão te conhecer.</p>
+        <a href="#hs-form" class="btn js-scroll">Quero minha loja no Casoca</a>
+      </div>
+
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="nb">
+          <div class="nb-wrap">
+            <div class="nb-screen">
+              <div class="nb-screen-inner">
+                <div class="nb-topbar">
+                  <div class="nb-dot" style="background:#ff5f57"></div>
+                  <div class="nb-dot" style="background:#ffbd2e"></div>
+                  <div class="nb-dot" style="background:#28c840"></div>
+                  <div class="nb-urlbar"></div>
+                </div>
+                <div class="nb-cats">
+                  <span class="nb-pill active">Todos</span>
+                  <span class="nb-pill inactive">Piso</span>
+                  <span class="nb-pill inactive">Mobiliário</span>
+                  <span class="nb-pill inactive">Iluminação</span>
+                  <span class="nb-pill inactive">Louças</span>
+                </div>
+                <div class="nb-scroll">
+                  <img class="nb-screen-img" src="https://casoca.com.br/media/wysiwyg/Marcas_lojas/tela_2.png" alt="Catálogo Casoca">
+                </div>
+              </div>
+            </div>
+            <img class="nb-photo" src="https://casoca.com.br/media/wysiwyg/Marcas_lojas/not.png" alt="Notebook Casoca" width="1280" height="832">
+          </div>
+          <div class="nb-shadow"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2) Autoridade -->
+  <section class="sec sec-autoridade" style="background:#fff">
+    <div class="wrap">
+      <h2 class="reveal">A maior plataforma de especificação do Brasil.</h2>
+      <div class="stats">
+        <div class="reveal">
+          <div class="stat-num" data-count="400" data-prefix="+" data-suffix=" mil">+0 mil</div>
+          <div class="stat-lb">arquitetos cadastrados</div>
+        </div>
+        <div class="reveal" style="transition-delay:.1s">
+          <div class="stat-num" data-count="18" data-suffix=" mil">0 mil</div>
+          <div class="stat-lb">usuários por dia</div>
+        </div>
+        <div class="reveal" style="transition-delay:.2s">
+          <div class="stat-num" data-count="800" data-suffix=" mil">0 mil</div>
+          <div class="stat-lb">visitas por mês</div>
+        </div>
+      </div>
+      <p class="auth-note reveal">Sua loja provavelmente já revende algumas das marcas que estão aqui.</p>
+      <div class="marquee-wrap">
+        <div class="marquee" id="cas-marquee"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Contexto -->
+  <section class="ctx">
+    <div class="wrap">
+      <h2 class="reveal">O arquiteto escolhe os produtos na hora de projetar.</h2>
+      <p class="reveal">Existe um momento certo em que o arquiteto define o que vai no projeto, e ele acontece enquanto ele desenha o ambiente. É ali que ele pesquisa por categoria e escolhe pela facilidade de acesso: foto, medida, arquivo 3D e acabamento em um lugar só. Quando a sua loja está presente nesse momento, você entra na conversa enquanto a decisão acontece.</p>
+    </div>
+  </section>
+
+  <!-- 4) Showroom -->
+  <section class="sec" style="background:#F7F8FA">
+    <div class="wrap">
+      <h2 class="reveal">Um showroom digital completo da sua loja dentro do Casoca, sem cadastro e sem trabalho.</h2>
+      <div class="show-row">
+        <div class="reveal show-mock">
+          <img src="https://casoca.com.br/media/wysiwyg/Marcas_lojas/imagem_4.png" alt="Mockup desktop do showroom da loja no Casoca" loading="lazy" width="1280" height="896">
+        </div>
+        <div class="feats">
+          <div class="feat reveal">
+            <div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></div>
+            <div class="feat-lb">Catálogo sempre em dia</div>
+            <p class="feat-cp">Quando uma marca atualiza um produto, a sua loja já mostra a novidade.</p>
+          </div>
+          <div class="feat reveal" style="transition-delay:.08s">
+            <div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div>
+            <div class="feat-lb">Link próprio da sua loja</div>
+            <p class="feat-cp">Um endereço exclusivo para compartilhar por WhatsApp e nos seus canais.</p>
+          </div>
+          <div class="feat reveal" style="transition-delay:.16s">
+            <div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
+            <div class="feat-lb">Arquivos prontos para o arquiteto</div>
+            <p class="feat-cp">Foto, medida, acabamento e bloco 3D com a curadoria da equipe do Casoca.</p>
+          </div>
+          <div class="feat reveal" style="transition-delay:.24s">
+            <div class="feat-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+            <div class="feat-lb">Busca por categoria</div>
+            <p class="feat-cp">O arquiteto pesquisa "piso" ou "luminária" e vê os seus produtos com o nome da sua loja.</p>
+          </div>
+          <div class="feat reveal" style="transition-delay:.32s">
+            <div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="feat-lb">Orçamentos da sua região</div>
+            <p class="feat-cp">Quem encontra seus produtos no Casoca pode pedir orçamento direto para você.</p>
+          </div>
+          <div class="feat reveal" style="transition-delay:.40s">
+            <div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+            <div class="feat-lb">Visão de interesse</div>
+            <p class="feat-cp">Acompanhe quais produtos despertam mais atenção e os acessos ao seu canal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="show-cta" style="text-align:center">
+        <a href="#hs-form" class="btn js-scroll">Quero ver minha loja no Casoca</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Números dark -->
+  <section class="dark">
+    <div class="wrap">
+      <h2 class="reveal">A plataforma que os seus arquitetos já usam para projetar.</h2>
+      <div class="stats5">
+        <div class="reveal"><div class="stat-num" data-count="400" data-prefix="+" data-suffix=" mil">+0 mil</div><div class="stat-lb">profissionais</div></div>
+        <div class="reveal" style="transition-delay:.08s"><div class="stat-num" data-count="18" data-suffix=" mil">0 mil</div><div class="stat-lb">ativos por dia</div></div>
+        <div class="reveal" style="transition-delay:.16s"><div class="stat-num" data-count="800" data-suffix=" mil">0 mil</div><div class="stat-lb">visitas/mês</div></div>
+        <div class="reveal" style="transition-delay:.24s"><div class="stat-num" data-count="6" data-suffix=" mi">0 mi</div><div class="stat-lb">páginas/mês</div></div>
+        <div class="reveal" style="transition-delay:.32s"><div class="stat-num" data-count="25" data-suffix=" mil">0 mil</div><div class="stat-lb">produtos ativos</div></div>
+      </div>
+      <p class="reveal">Os seus melhores clientes já estão aqui. Quando a sua loja entra no Casoca, o catálogo fica disponível para eles no momento exato em que estão montando o projeto.</p>
+    </div>
+  </section>
+
+  <!-- 6) Aproxima -->
+  <section class="aprox">
+    <div class="wrap">
+      <h2 class="reveal">O Casoca aproxima a sua loja dos arquitetos que você já atende e dos que ainda vão chegar.</h2>
+      <p class="reveal">Você já tem o portfólio certo e o relacionamento com bons profissionais. O Casoca coloca a sua loja presente no momento em que o arquiteto projeta, com tudo o que ele precisa para especificar na mão. O arquiteto encontra os seus produtos com facilidade, sem precisar pedir catálogo atualizado, confirmar disponibilidade ou aguardar um arquivo por WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- 7) FAQ -->
+  <section class="sec faq" style="background:#fff">
+    <div class="wrap">
+      <h2 class="reveal">As dúvidas que toda loja tem antes de começar</h2>
+      <div class="faq-list reveal">
+        <details><summary>Não tenho tempo para atualizar uma plataforma.</summary><div class="ans">Esse é exatamente o ponto: a loja não mexe em nada. O catálogo é puxado direto das marcas parceiras que já estão no Casoca. Para portfólios grandes, a IA do Casoca ainda extrai as informações do seu próprio site.</div></details>
+        <details><summary>Meus arquitetos já me pedem arquivos pelo WhatsApp.</summary><div class="ans">O WhatsApp não funciona fora do horário comercial e demanda envio manual. O arquiteto que está projetando às 23h e precisa de um arquivo agora não tem como esperar. No Casoca, o acervo completo fica disponível a qualquer hora, com foto, medidas e acabamentos organizados para ele escolher sem depender de ninguém.</div></details>
+        <details><summary>Algumas marcas que revendo não estão no Casoca.</summary><div class="ans">As marcas que já estão na plataforma aparecem automaticamente. Para as que ainda não estão, a sua loja pode indicar para avaliação. O ideal é ter ao menos 3 ou 4 marcas relevantes já presentes.</div></details>
+        <details><summary>Já tenho site com catálogo.</summary><div class="ans">A diferença é que o catálogo do site precisa de atualização manual toda vez que uma marca muda alguma coisa. No Casoca isso é automático, e o arquiteto já tem o hábito de entrar na plataforma enquanto projeta, da mesma forma que abre o SketchUp ou o AutoCAD.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8) CTA dark -->
+  <section class="cta2">
+    <div class="wrap">
+      <h2 class="reveal">Deixe a sua loja pronta para a próxima especificação.</h2>
+      <a href="#hs-form" class="btn btn-light js-scroll">Falar com o time do Casoca</a>
+    </div>
+  </section>
+
+  <!-- 9) Depoimentos -->
+  <section class="sec sec-test" style="background:#F7F8FA">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box">
+      <h2 class="reveal">O que dizem os parceiros do Casoca</h2>
+      <div class="tst-grid">
+        <figure class="tst reveal">
+          <blockquote>"O Casoca proporciona um canal de comunicação entre empresas e profissionais do setor, sendo ao mesmo tempo uma vitrine para empresas e uma ferramenta para profissionais."</blockquote>
+          <figcaption><div class="tst-name">Bruno Debenetti</div><div class="tst-role">Marketing · ADM Móveis</div></figcaption>
+        </figure>
+        <figure class="tst reveal" style="transition-delay:.1s">
+          <blockquote>"São extremamente organizados, buscam continuamente soluções para os profissionais e geram bons negócios."</blockquote>
+          <figcaption><div class="tst-name">Michelle Macedo</div><div class="tst-role">Marketing · Tidelli</div></figcaption>
+        </figure>
+        <figure class="tst reveal" style="transition-delay:.2s">
+          <blockquote>"O Casoca traz a oportunidade de se inserir na relação entre o arquiteto e o cliente com a qualidade que a nossa marca exige."</blockquote>
+          <figcaption><div class="tst-name">Bruna Vizolli</div><div class="tst-role">Marketing · Lovato</div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 10) CTA final -->
+  <section class="sec" style="background:#fff; text-align:center">
+    <div class="wrap" style="max-width:960px">
+      <h2 class="reveal" style="margin-left:auto;margin-right:auto">Ofereça a ferramenta certa para os arquitetos trabalharem com a sua loja.</h2>
+      <div id="hs-form" style="margin-top:40px;text-align:left;scroll-margin-top:80px">
+        <script src="https://js.hsforms.net/forms/embed/8806005.js" defer></script>
+        <div class="hs-form-frame" data-region="na1" data-form-id="103564f5-265a-4217-874f-d4415d866917" data-portal-id="8806005"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var root = document.querySelector('.casoca');
+  if(!root) return;
+
+  root.querySelectorAll('.js-scroll').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var t = root.querySelector('#hs-form');
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // Logos marquee
+  var brands = [
+    { name: 'Lider',            src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/lider2.png' },
+    { name: 'Tidelli',          src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/tidelli2.png' },
+    { name: 'Electrolux',       src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/electrolux2.png' },
+    { name: 'Portobello',       src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/portobello2.png' },
+    { name: 'Berneck',          src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/berneck2.png' },
+    { name: 'Brastemp',         src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/brastemp2.png' },
+    { name: 'Mula Preta',       src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/mulapreta2.png' },
+    { name: 'Save Energy',      src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/saveenergy2.png' },
+    { name: 'Hunter Douglas',   src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/hunterdouglas2.png' },
+    { name: 'Estudio Bola',     src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/estudiobola2.png' },
+    { name: 'Guararapes',       src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/guararapes2.png' },
+    { name: 'Sherwin-Williams', src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/sw2.png' },
+    { name: 'Coral',            src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/coral2.png' },
+    { name: 'Natuzzi',          src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/natuzzi2.png' },
+    { name: 'Tok&Stok',         src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/tokstock2.png' },
+    { name: 'Accord',           src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/accord2.png' },
+    { name: 'Pormade',          src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/pormade2.png' },
+    { name: 'Dalmobile',        src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/dalmobile2.png' },
+    { name: 'Botteh',           src: 'https://casoca.com.br/media/wysiwyg/publicar_produtos/botteh2.png' }
+  ];
+  var track = root.querySelector('#cas-marquee');
+  if(track){
+    var all = brands.concat(brands);
+    all.forEach(function(b){
+      var img = document.createElement('img');
+      img.alt = b.name;
+      img.loading = 'lazy';
+      img.src = b.src;
+      img.onerror = function(){
+        var span = document.createElement('span');
+        span.textContent = b.name;
+        span.style.cssText = 'font-size:13px;font-weight:900;color:rgba(0,0,0,.25);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;';
+        this.replaceWith(span);
+      };
+      track.appendChild(img);
+    });
+  }
+
+  // Reveal on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  root.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Count up
+  function fmt(n){ return Math.round(n).toLocaleString('pt-BR'); }
+  function countUp(el){
+    var target = parseInt(el.dataset.count,10)||0;
+    var pre = el.dataset.prefix||'';
+    var suf = el.dataset.suffix||'';
+    var t0=null, dur=1600;
+    function tick(t){
+      if(!t0) t0=t;
+      var p = Math.min(1,(t-t0)/dur);
+      var eased = 1-Math.pow(1-p,3);
+      el.textContent = pre+fmt(target*eased)+suf;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ countUp(en.target); io2.unobserve(en.target); }
+    });
+  },{threshold:.3});
+  root.querySelectorAll('[data-count]').forEach(function(el){ io2.observe(el); });
+
+})();
+</script>
